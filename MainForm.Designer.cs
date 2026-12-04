@@ -60,6 +60,7 @@
             this.menuOptions_TabSeparation = new System.Windows.Forms.MenuItem();
             this.menuOptions_CommaSeparation = new System.Windows.Forms.MenuItem();
             this.menuOptions_RetryMode = new System.Windows.Forms.MenuItem();
+            this.menuOptions_RememberWindowPlacement = new System.Windows.Forms.MenuItem();
             this.menuTools = new System.Windows.Forms.MenuItem();
             this.menuTools_LoadBinaryDataToSelected = new System.Windows.Forms.MenuItem();
             this.menuTools_ExportRegisteredFormats = new System.Windows.Forms.MenuItem();
@@ -80,6 +81,7 @@
             this.toolStripButtonAddFormat = new System.Windows.Forms.ToolStripButton();
             this.toolStripButtonSaveEdited = new System.Windows.Forms.ToolStripButton();
             this.toolStripButtonExportSelected = new System.Windows.Forms.ToolStripButton();
+            this.toolStripButtonClearClipboard = new System.Windows.Forms.ToolStripButton();
             this.toolStripButtonShowHistoryForm = new System.Windows.Forms.ToolStripButton();
             this.splitContainerMain = new System.Windows.Forms.SplitContainer();
             this.labelLoading = new System.Windows.Forms.Label();
@@ -400,7 +402,8 @@
             this.menuOptions_IncludeRowHeaders,
             this.menuOptions_ShowLargeHex,
             this.menuOptions_TableModeMenu,
-            this.menuOptions_RetryMode});
+            this.menuOptions_RetryMode,
+            this.menuOptions_RememberWindowPlacement});
             this.menuItemOptions.Text = "Options";
             // 
             // menuOptions_ShowStructFormatting
@@ -456,6 +459,13 @@
             this.menuOptions_RetryMode.Index = 4;
             this.menuOptions_RetryMode.Text = "Enable Retrying Failed Value Fetches";
             this.menuOptions_RetryMode.Click += new System.EventHandler(this.menuOptions_RetryMode_Click);
+            // 
+            // menuOptions_RememberWindowPlacement
+            // 
+            this.menuOptions_RememberWindowPlacement.Checked = true;
+            this.menuOptions_RememberWindowPlacement.Index = 5;
+            this.menuOptions_RememberWindowPlacement.Text = "Remember Window Size And Position";
+            this.menuOptions_RememberWindowPlacement.Click += new System.EventHandler(this.menuOptions_RememberWindowPlacement_Click);
             // 
             // menuTools
             // 
@@ -545,6 +555,7 @@
             this.toolStrip1.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
             this.toolStrip1.ImageScalingSize = new System.Drawing.Size(42, 42);
             this.toolStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.toolStripButtonClearClipboard,
             this.toolStripButtonRefresh,
             this.toolStripButtonTimedRefresh,
             this.toolStripButtonFetchManualFormat,
@@ -650,6 +661,19 @@
             this.toolStripButtonExportSelected.Text = "Export selected item data as file";
             this.toolStripButtonExportSelected.ToolTipText = "Export selected item data as file";
             this.toolStripButtonExportSelected.Click += new System.EventHandler(this.toolStripButtonExportSelected_Click);
+            // 
+            // toolStripButtonClearClipboard
+            // 
+            this.toolStripButtonClearClipboard.AutoSize = false;
+            this.toolStripButtonClearClipboard.AutoToolTip = false;
+            this.toolStripButtonClearClipboard.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.toolStripButtonClearClipboard.Image = global::EditClipboardContents.Properties.Resources.clear_clipboard_48;
+            this.toolStripButtonClearClipboard.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.toolStripButtonClearClipboard.Name = "toolStripButtonClearClipboard";
+            this.toolStripButtonClearClipboard.Size = new System.Drawing.Size(48, 48);
+            this.toolStripButtonClearClipboard.Text = "Clear Clipboard";
+            this.toolStripButtonClearClipboard.ToolTipText = "Clear Clipboard";
+            this.toolStripButtonClearClipboard.Click += new System.EventHandler(this.toolStripButtonClearClipboard_Click);
             // 
             // toolStripButtonShowHistoryForm
             // 
@@ -1166,6 +1190,7 @@
         private System.Windows.Forms.Label labelSynthesizedTypeWarn;
         private System.Windows.Forms.ToolStripButton toolStripButtonSaveEdited;
         private System.Windows.Forms.ToolStripButton toolStripButtonExportSelected;
+        private System.Windows.Forms.ToolStripButton toolStripButtonClearClipboard;
         private System.Windows.Forms.MenuItem menuFile_ExportSelectedStruct;
         private System.Windows.Forms.MenuItem menuItemOptions;
         private System.Windows.Forms.MenuItem menuOptions_ShowLargeHex;
@@ -1203,6 +1228,7 @@
         private System.Windows.Forms.MenuItem menuTools_ExportRegisteredFormats;
         private System.Windows.Forms.ToolStripButton toolStripButtonFetchManualFormat;
         private System.Windows.Forms.MenuItem menuOptions_RetryMode;
+        private System.Windows.Forms.MenuItem menuOptions_RememberWindowPlacement;
         private System.Windows.Forms.MenuItem menuTools_LoadBinaryDataToSelected;
         private System.Windows.Forms.Button buttonDecreaseIndexNumber;
         private System.Windows.Forms.Button buttonIncreaseIndexNumber;

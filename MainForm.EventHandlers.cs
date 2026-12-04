@@ -46,7 +46,65 @@ namespace EditClipboardContents
         // Form has finished loading and is about to be displayed, but not yet visible
         private void MainForm_Load(object sender, EventArgs e)
         {
-            
+            RestoreWindowPlacement();
+        }
+
+        private void RestoreWindowPlacement()
+        {
+            var settings = PortableSettings.Default;
+            menuOptions_RememberWindowPlacement.Checked = settings.RememberWindowPlacement;
+
+            if (!settings.RememberWindowPlacement)
+            {
+                return;
+            }
+
+            if (settings.WindowSize.Width <= 0 || settings.WindowSize.Height <= 0)
+            {
+                return;
+            }
+
+            Rectangle savedBounds = new Rectangle(settings.WindowLocation, settings.WindowSize);
+            bool isVisibleOnAnyScreen = Screen.AllScreens.Any(screen => screen.WorkingArea.IntersectsWith(savedBounds));
+            if (!isVisibleOnAnyScreen)
+            {
+                return;
+            }
+
+            this.StartPosition = FormStartPosition.Manual;
+            this.Bounds = savedBounds;
+
+            if (settings.WindowState == FormWindowState.Maximized)
+            {
+                this.WindowState = FormWindowState.Maximized;
+            }
+        }
+
+        private void SaveWindowPlacement()
+        {
+            var settings = PortableSettings.Default;
+            settings.RememberWindowPlacement = menuOptions_RememberWindowPlacement.Checked;
+
+            if (!settings.RememberWindowPlacement)
+            {
+                settings.Save();
+                return;
+            }
+
+            Rectangle bounds = this.WindowState == FormWindowState.Normal ? this.Bounds : this.RestoreBounds;
+
+            if (bounds.Width <= 0 || bounds.Height <= 0)
+            {
+                settings.Save();
+                return;
+            }
+
+            settings.WindowLocation = bounds.Location;
+            settings.WindowSize = bounds.Size;
+            settings.WindowState = this.WindowState == FormWindowState.Minimized
+                ? FormWindowState.Normal
+                : this.WindowState;
+            settings.Save();
         }
 
         // Form is now visible
@@ -65,6 +123,7 @@ namespace EditClipboardContents
 
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
+            SaveWindowPlacement();
             base.OnFormClosing(e);
         }
 
@@ -691,6 +750,12 @@ namespace EditClipboardContents
             }
         }
 
+        private void toolStripButtonClearClipboard_Click(object sender, EventArgs e)
+        {
+            ClearClipboard();
+            RefreshClipboardAndRestoreSelection();
+        }
+
         private void toolStripButtonRefresh_Click(object sender, EventArgs e)
         {
             RefreshClipboardAndRestoreSelection();
@@ -1095,6 +1160,13 @@ namespace EditClipboardContents
         private void menuOptions_RetryMode_Click(object sender, EventArgs e)
         {
             menuOptions_RetryMode.Checked = !menuOptions_RetryMode.Checked; // Toggle check
+        }
+
+        private void menuOptions_RememberWindowPlacement_Click(object sender, EventArgs e)
+        {
+            menuOptions_RememberWindowPlacement.Checked = !menuOptions_RememberWindowPlacement.Checked;
+            PortableSettings.Default.RememberWindowPlacement = menuOptions_RememberWindowPlacement.Checked;
+            PortableSettings.Default.Save();
         }
 
         private void menuTools_LoadBinaryDataToSelected_Click(object sender, EventArgs e)

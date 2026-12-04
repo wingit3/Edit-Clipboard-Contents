@@ -73,6 +73,13 @@ namespace EditClipboardContents.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap clear_clipboard_48 {
+            get {
+                object obj = ResourceManager.GetObject("clear_clipboard_48", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
         internal static System.Drawing.Bitmap export_48 {
             get {
                 object obj = ResourceManager.GetObject("export_48", resourceCulture);
